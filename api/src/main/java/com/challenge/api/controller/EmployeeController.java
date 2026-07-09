@@ -60,7 +60,6 @@ public class EmployeeController {
     // created in EmployeeImpl
     @PostMapping
     public Employee createEmployee(@RequestBody EmployeeImpl requestBody) {
-        employeeService.createEmployee(requestBody);
-        return requestBody;
+        return employeeService.createEmployee(requestBody);
     }
 }

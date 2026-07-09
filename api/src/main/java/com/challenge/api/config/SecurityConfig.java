@@ -25,7 +25,8 @@ public class SecurityConfig {
                 .httpBasic(Customizer.withDefaults());
         return http.build();
     }
-    // Determines who will be able to log into each account
+    // Determines who will be able to log into each account. Each person must enter a username and passwrod to log in.
+    // If no credentials are given a 401 error will be thrown noting that the user is unauthorized
     @Bean
     public UserDetailsService userDetailsService(PasswordEncoder encoder) {
         UserDetails webhookUser = User.builder()
