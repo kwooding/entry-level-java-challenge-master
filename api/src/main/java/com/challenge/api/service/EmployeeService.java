@@ -51,6 +51,7 @@ public class EmployeeService {
         employee1.setAge(30);
         employee1.setJobTitle("Software Engineer");
         employee1.setEmail("john.doe@example.com");
+        employee1.setContractHireDate(Instant.now());
 
         mockEmployees.add(employee1);
 
@@ -63,6 +64,7 @@ public class EmployeeService {
         employee2.setAge(30);
         employee2.setJobTitle("Product Manager");
         employee2.setEmail("jane.smith@example.com");
+        employee2.setContractHireDate(Instant.now());
 
         mockEmployees.add(employee2);
 
@@ -75,6 +77,7 @@ public class EmployeeService {
         employee3.setAge(35);
         employee3.setJobTitle("Sales Associate");
         employee3.setEmail("bob.johnson@example.com");
+        employee3.setContractHireDate(Instant.now());
 
         mockEmployees.add(employee3);
 
