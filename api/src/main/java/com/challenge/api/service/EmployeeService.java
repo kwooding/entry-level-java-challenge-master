@@ -23,7 +23,7 @@ public class EmployeeService {
     // iterates over list of employees and returns the employee matching the UUID given as a parameter
     public Employee getEmployeeByUuid(UUID uuid) {
         for (Employee employee : employees) {
-            if (employee.getUuid().equals(uuid)) {
+            if (uuid.equals(employee.getUuid())) {
                 return employee;
             }
         }

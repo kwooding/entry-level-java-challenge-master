@@ -15,11 +15,13 @@ import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 public class SecurityConfig {
-    // Security filter pipeline that each request must go through
+    // Security filter pipeline that each request must go through.
+    // Checks authorization for endpoints access will return a 403 error if role is missing.
+    // Uses https basic authentication to see if user is authenticated
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.securityMatcher("/api/**")
-                .authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
+                .authorizeHttpRequests(auth -> auth.anyRequest().hasRole("API"))
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .csrf(csrf -> csrf.disable())
                 .httpBasic(Customizer.withDefaults());
@@ -27,6 +29,7 @@ public class SecurityConfig {
     }
     // Determines who will be able to log into each account. Each person must enter a username and passwrod to log in.
     // If no credentials are given a 401 error will be thrown noting that the user is unauthorized
+    // To get role based authorization 403 error chnage the role to GUEST(Or anything) and this will make it throw a 403
     @Bean
     public UserDetailsService userDetailsService(PasswordEncoder encoder) {
         UserDetails webhookUser = User.builder()

@@ -1,7 +1,8 @@
 # Security Next Steps
 
 ## Secrets
-* Realistically a application.properties file should be created for secrets like usernames and passwords so they are not given in plain text
+* Realistically an application.properties file should be created for secrets like usernames and passwords so they are not given in plain text
+ (This wouldn't be pushed due to the .gitignore so I opted to hardcode username and password for this challenge)
 
 ## Data Persistence
 * Adding in a database such as Postgres will allow for data to persist across sessions
@@ -15,5 +16,5 @@
 
 ## TLS
 * Transport layer security will need to be added for passwords, as of right now as they are in transit they are in plain text and will
-will be intercetable in a readable format
+will be interceptable in a readable format
 
